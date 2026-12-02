@@ -1,7 +1,13 @@
-import random
+
+import secrets
 import string
 
-characters = string.ascii_letters + string.digits
+CHARACTERS = string.ascii_letters + string.digits
 
-def generate_code(length=6):
-    return ''.join(random.choice(characters) for _ in range(length))
+
+def generate_code(length: int = 6) -> str:
+    """Generate a cryptographically secure random short code."""
+    return ''.join(
+        secrets.choice(CHARACTERS)
+        for _ in range(length)
+    )
